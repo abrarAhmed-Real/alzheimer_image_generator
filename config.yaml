@@ -1,0 +1,49 @@
+# Alzheimer's Dataset Image Generation Configuration
+
+# Number of images to generate for each class
+generation:
+  NonDemented: 1000
+  VeryMildDemented: 1000
+  MildDemented: 1000
+  ModerateDemented: 1000
+
+# Model configuration
+model:
+  image_size: 64
+  num_channels: 3
+  latent_dim: 100
+  generator_features: 64
+  discriminator_features: 64
+  batch_size: 128
+  num_epochs: 50
+  learning_rate: 0.0002
+  beta1: 0.5
+  num_gpus: 1
+  num_workers: 2
+
+# Generation settings
+generation_settings:
+  device: "cpu"  # or "cuda" for GPU
+  save_format: "png"
+  output_dir: "generated_images"
+  create_grid: true
+  grid_size: 8
+
+# Model paths
+model_paths:
+  NonDemented: "models/NonDemented.pth"
+  VeryMildDemented: "models/VeryMildDemented.pth"
+  MildDemented: "models/mild_demented.pth"
+  ModerateDemented: "models/ModerateDemented.pth"
+
+# Image enhancement settings
+enhancement:
+  enabled: true
+  target_size: [224, 224]
+  upscale_factor: 1
+
+# Output organization
+output:
+  organize_by_class: true
+  add_metadata: true
+  quality: 95
